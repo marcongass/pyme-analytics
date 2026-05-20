@@ -1,0 +1,103 @@
+project:
+  name: "Costa Rica MEIC PyME Analytics"
+  version: "1.0.0"
+  author: "Data Analytics Portfolio"
+  date: "2026-02"
+  description: >
+    Portfolio-grade analysis of 33,189 active Small and Medium Enterprises (PyMEs)
+    registered with Costa Rica's Ministry of Economy, Industry and Commerce (MEIC).
+
+paths:
+  raw_data: "data-raw/Reporte-Mensual-Empresas-Activas-al-28-de-febrero-2026-FEBRERO.csv"
+  processed_data: "data/processed/pymes_clean.parquet"
+  features_data: "data/features/pymes_features.parquet"
+  figures: "reports/figures"
+  executive: "reports/executive"
+
+ingestion:
+  encoding: "utf-8"
+  skiprows: 1
+  random_seed: 42
+
+columns:
+  raw_names:
+    - "N°"
+    - "ID PYME"
+    - "NOMBRE"
+    - "IDENTIFICACIÓN"
+    - "SECTOR"
+    - "TAMAÑO"
+    - "CONDICIÓN PYME"
+    - "DESCRIPCIÓN DE LA ACTIVIDAD"
+    - "ACTIVIDAD CIIU"
+    - "PROVINCIA"
+    - "CANTÓN"
+    - "DISTRITO"
+    - "REGIÓN"
+  clean_names:
+    - "numero"
+    - "id_pyme"
+    - "nombre"
+    - "identificacion"
+    - "sector"
+    - "tamano"
+    - "condicion_pyme"
+    - "descripcion_actividad"
+    - "actividad_ciiu"
+    - "provincia"
+    - "canton"
+    - "distrito"
+    - "region"
+
+sector_mapping:
+  "Servicios que NO son Tec. Inf.": "Servicios"
+  "Servicios de Tecnologías de Información. Creado el18/05/2012": "Tecnología Información"
+  "Industria Manufacturera": "Industria Manufacturera"
+  "Comercial": "Comercio"
+  "Turismo. Decreto 39295-MEIC": "Turismo"
+  "Artesanía de manufactura": "Artesanía Manufactura"
+  "Artesanía de servicios": "Artesanía Servicios"
+  "Economía Social": "Economía Social"
+
+tamano_order:
+  - "Micro"
+  - "Pequeña"
+  - "Mediana"
+
+visualization:
+  dpi: 300
+  figure_width: 14
+  figure_height: 8
+  colors:
+    primary: "#1B6CA8"
+    secondary: "#00C2A8"
+    accent: "#F5A623"
+    dark: "#0A1628"
+    slate: "#8492A6"
+    light_bg: "#F8F9FB"
+    white: "#FFFFFF"
+    danger: "#E63946"
+    success: "#2DC653"
+  palette:
+    - "#1B6CA8"
+    - "#00C2A8"
+    - "#F5A623"
+    - "#E63946"
+    - "#8338EC"
+    - "#2DC653"
+    - "#FF6B6B"
+    - "#4ECDC4"
+  font_family: "DejaVu Sans"
+  title_size: 16
+  subtitle_size: 12
+  label_size: 10
+  annotation_size: 9
+
+analysis:
+  cluster_k: 5
+  cluster_seed: 42
+  bootstrap_iterations: 1000
+  significance_level: 0.05
+  min_canton_count: 10
+  top_n_ciiu: 20
+  top_n_cantons: 15

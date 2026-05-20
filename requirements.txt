@@ -1,0 +1,40 @@
+# Costa Rica PyME Analytics — Pinned Dependencies
+# Python 3.11+
+# Install: pip install -r requirements.txt
+
+# Core data stack
+pandas==2.3.3
+numpy==2.3.4
+pyarrow==22.0.0
+polars==1.40.0
+
+# Statistical analysis
+scipy==1.17.1
+scikit-learn==1.8.0
+
+# Visualization
+matplotlib==3.10.7
+seaborn==0.13.2
+plotly==6.3.1
+squarify==0.4.4
+kaleido==0.2.1
+
+# Data quality & validation
+charset-normalizer==3.4.2
+
+# NLP
+nltk==3.9.1
+
+# Configuration
+PyYAML==6.0.2
+
+# Testing
+pytest==9.0.3
+
+# Notebook support
+jupyter==1.1.1
+nbformat==5.10.4
+ipykernel==6.29.5
+
+# Engineering
+openpyxl==3.1.5
